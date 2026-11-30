@@ -1,5 +1,5 @@
-// rubiks-cube-solver-01 — variant "both-sides": Kociemba two-phase search
-// from both sides of the cube.
+// rubiks-cube-solver-01 — variant "both-sides/deep-19": Kociemba two-phase
+// search from both sides of the cube, deep-19 stage plan.
 //
 // The house baseline takes the FIRST solution of at most 22 moves. This
 // entry spends a fixed, deterministic NODE budget (never the wall clock, so
@@ -37,12 +37,10 @@ const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 // stops each stage at its first solution.
 const STAGES = [
   { side: 'fwd', maxLength: 22, nodes: 5_000_000 },
-  { side: 'fwd', maxLength: 20, nodes: 50_000_000 },
-  { side: 'inv', maxLength: 20, nodes: 50_000_000 },
-  { side: 'fwd', maxLength: 19, nodes: 20_000_000 },
-  { side: 'inv', maxLength: 19, nodes: 20_000_000 },
-  { side: 'fwd', maxLength: 18, nodes: 8_000_000 },
-  { side: 'inv', maxLength: 18, nodes: 8_000_000 },
+  { side: 'fwd', maxLength: 20, nodes: 60_000_000 },
+  { side: 'inv', maxLength: 20, nodes: 60_000_000 },
+  { side: 'fwd', maxLength: 19, nodes: 50_000_000 },
+  { side: 'inv', maxLength: 19, nodes: 50_000_000 },
 ];
 // A global node cap for the whole set: the sandbox gives one 60 s wall for
 // all ten cubes, so the optional stages stop once the set has spent this
